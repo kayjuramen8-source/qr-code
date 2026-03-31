@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔥 Reels Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #13131a;
+      --card: #1a1a24;
+      --accent: #ff3b6b;
+      --accent2: #ff9f1c;
+      --accent3: #a259ff;
+      --text: #f0eeff;
+      --muted: #7a7a9a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(ellipse at 20% 20%, rgba(162,89,255,0.08) 0%, transparent 50%),
+                  radial-gradient(ellipse at 80% 80%, rgba(255,59,107,0.08) 0%, transparent 50%),
+                  radial-gradient(ellipse at 50% 50%, rgba(255,159,28,0.05) 0%, transparent 60%);
+      animation: bgPulse 8s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes bgPulse {
+      0%   { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(5deg) scale(1.05); }
+    }
+
+    .container {
+      position: relative; z-index: 1;
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+    }
+
+    .hero { text-align: center; padding: 80px 24px 40px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent3), var(--accent));
+      color: white; font-size: 12px; font-weight: 600;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 100px; margin-bottom: 20px;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(56px, 12vw, 130px); line-height: 0.9; letter-spacing: -2px;
+      background: linear-gradient(135deg, #fff 0%, var(--accent2) 40%, var(--accent) 70%, var(--accent3) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: fadeDown 0.7s ease 0.1s both;
+    }
+
+    .hero-sub {
+      margin-top: 16px; font-size: clamp(14px, 2.5vw, 18px);
+      color: var(--muted); max-width: 480px; margin-inline: auto;
+      line-height: 1.6; animation: fadeDown 0.7s ease 0.2s both;
+    }
+
+    .joke-box {
+      background: linear-gradient(135deg, var(--card), #1e1e2e);
+      border: 1px solid rgba(162,89,255,0.2); border-radius: 20px;
+      padding: 28px 36px; margin: 40px auto; max-width: 680px;
+      position: relative; overflow: hidden;
+      animation: fadeUp 0.8s ease 0.3s both;
+    }
+
+    .joke-box::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(162,89,255,0.05), rgba(255,59,107,0.05));
+    }
+
+    .joke-emoji { font-size: 42px; display: block; margin-bottom: 12px; }
+
+    .joke-text {
+      font-size: clamp(15px, 2.2vw, 18px); line-height: 1.7;
+      color: #ccc; position: relative;
+    }
+
+    .joke-text .highlight { color: var(--accent2); font-weight: 700; }
+
+    .joke-punchline {
+      display: inline-block; margin-top: 12px; font-size: 14px;
+      color: var(--accent3); font-style: italic;
+      border-left: 3px solid var(--accent3); padding-left: 12px;
+    }
+
+    .divider { text-align: center; margin: 20px 0 40px; animation: fadeUp 0.8s ease 0.4s both; }
+
+    .divider span {
+      font-family: 'Bebas Neue', sans-serif; font-size: 13px;
+      letter-spacing: 4px; color: var(--muted); text-transform: uppercase; position: relative;
+    }
+
+    .divider span::before, .divider span::after {
+      content: ''; position: absolute; top: 50%; width: 80px; height: 1px;
+    }
+
+    .divider span::before { right: calc(100% + 12px); background: linear-gradient(90deg, transparent, var(--accent3)); }
+    .divider span::after  { left:  calc(100% + 12px); background: linear-gradient(90deg, var(--accent3), transparent); }
+
+    .videos-section { padding: 0 0 80px; }
+
+    .videos-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; animation: fadeUp 0.9s ease 0.5s both;
+    }
+
+    @media (max-width: 768px) {
+      .videos-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    .video-card {
+      background: var(--card); border-radius: 24px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex; flex-direction: column;
+    }
+
+    .video-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+    }
+
+    .video-card:nth-child(1) { --c: var(--accent); }
+    .video-card:nth-child(2) { --c: var(--accent2); }
+    .video-card:nth-child(3) { --c: var(--accent3); }
+
+    .video-header {
+      padding: 16px 20px 12px; display: flex; align-items: center; gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .video-num {
+      width: 32px; height: 32px; border-radius: 50%; background: var(--c);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: #fff; flex-shrink: 0;
+    }
+
+    .video-label { font-size: 13px; font-weight: 600; color: var(--c); letter-spacing: 1px; text-transform: uppercase; }
+
+    .embed-wrapper {
+      position: relative; padding-bottom: 177.78%; height: 0; overflow: hidden; background: #000;
+    }
+
+    .embed-wrapper iframe {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none;
+    }
+
+    .qr-section {
+      padding: 16px 20px 20px; border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; gap: 16px; flex-shrink: 0;
+    }
+
+    .qr-canvas-wrap { background: #fff; border-radius: 10px; padding: 6px; flex-shrink: 0; line-height: 0; }
+    .qr-canvas-wrap canvas, .qr-canvas-wrap img { display: block; border-radius: 6px; }
+
+    .qr-info { flex: 1; min-width: 0; }
+    .qr-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .qr-desc  { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+    .open-link {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+      font-size: 12px; font-weight: 600; color: var(--c); text-decoration: none;
+      border: 1px solid var(--c); padding: 5px 12px; border-radius: 100px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .open-link:hover { background: var(--c); color: #fff; }
+
+    footer {
+      text-align: center; padding: 32px 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: var(--muted); font-size: 13px;
+    }
+
+    footer span { color: var(--accent); }
+
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp   { from { opacity: 0; transform: translateY(30px);  } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-badge">📱 Instagram Reels</div>
+    <h1>WATCH<br>& VIBE</h1>
+    <p class="hero-sub">Eng zo'r reellar bir joyda — ko'r, kul, do'stlaringga yubor!</p>
+  </div>
+
+  <div class="joke-box">
+    <span class="joke-emoji">😂</span>
+    <p class="joke-text">
+      Instagramda scroll qilayotganda <span class="highlight">5 daqiqa</span> deb o'ylaysan,
+      qarasang soat <span class="highlight">3:00</span> bo'libdi...
+      Uyqu yo'q, ko'z yumilmaydi, lekin <span class="highlight">yana bir reel</span> ko'rmasdan turolmaysan! 🌙
+    </p>
+    <div class="joke-punchline">"Bilaman uxlashim kerak" — men, har kuni, yarim tunda</div>
+  </div>
+
+  <div class="divider"><span>Reellarni Ko'r</span></div>
+
+  <div class="videos-section">
+    <div class="videos-grid">
+
+      <div class="video-card">
+        <div class="video-header">
+          <div class="video-num">1</div>
+          <div class="video-label">Reel #1</div>
+        </div>
+        <div class="embed-wrapper">
+          <iframe src="https://www.instagram.com/reel/DVG20iqDEnp/embed/"
+            allowtransparency="true" allowfullscreen="true" scrolling="no" frameborder="0"></iframe>
+        </div>
+        <div class="qr-section">
+          <div class="qr-canvas-wrap" id="qr1"></div>
+          <div class="qr-info">
+            <div class="qr-title">QR — Reel #1</div>
+            <div class="qr-desc">Telefoningiz kamerasini QR-kodga tutib Instagram reelni oching</div>
+            <a class="open-link" href="https://www.instagram.com/reel/DVoDRiejBVE/" target="_blank">↗ Instagram</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-header">
+          <div class="video-num">2</div>
+          <div class="video-label">Reel #2</div>
+        </div>
+        <div class="embed-wrapper">
+          <iframe src="https://www.instagram.com/reel/DVyTZuNDI5T/embed/"
+            allowtransparency="true" allowfullscreen="true" scrolling="no" frameborder="0"></iframe>
+        </div>
+        <div class="qr-section">
+          <div class="qr-canvas-wrap" id="qr2"></div>
+          <div class="qr-info">
+            <div class="qr-title">QR — Reel #2</div>
+            <div class="qr-desc">Telefoningiz kamerasini QR-kodga tutib Instagram reelni oching</div>
+            <a class="open-link" href="https://www.instagram.com/reel/DVyTZuNDI5T/" target="_blank">↗ Instagram</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-header">
+          <div class="video-num">3</div>
+          <div class="video-label">Reel #3</div>
+        </div>
+        <div class="embed-wrapper">
+          <iframe src="https://www.instagram.com/reel/DVvUHH9jH2m/embed/"
+            allowtransparency="true" allowfullscreen="true" scrolling="no" frameborder="0"></iframe>
+        </div>
+        <div class="qr-section">
+          <div class="qr-canvas-wrap" id="qr3"></div>
+          <div class="qr-info">
+            <div class="qr-title">QR — Reel #3</div>
+            <div class="qr-desc">Telefoningiz kamerasini QR-kodga tutib Instagram reelni oching</div>
+            <a class="open-link" href="https://www.instagram.com/reel/DVvUHH9jH2m/" target="_blank">↗ Instagram</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Yaratildi <span>❤️</span> bilan · QR-kodni skan qiling va reelni oching!
+</footer>
+
+<script>
+  [
+    { id: 'qr1', url: 'https://www.instagram.com/reel/DVoDRiejBVE/', color: '#ff3b6b' },
+    { id: 'qr2', url: 'https://www.instagram.com/reel/DVyTZuNDI5T/', color: '#ff9f1c' },
+    { id: 'qr3', url: 'https://www.instagram.com/reel/DVvUHH9jH2m/', color: '#a259ff' },
+  ].forEach((v, i) => {
+    new QRCode(document.getElementById(v.id), {
+      text: v.url, width: 96, height: 96,
+      colorDark: v.color, colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M,
+    });
+  });
+</script>
+
+</body>
+</html>
